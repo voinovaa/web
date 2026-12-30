@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background: #3b5b72 url("img/background.jpg") center / cover no-repeat;
+}
+
+.auth {
+    width: 340px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 8px;
+}
+
+.auth h1 {
+    margin: 0 0 16px;
+    text-align: center;
+    color: #8c2f39;
+}
+
+.auth label {
+    display: block;
+    margin: 12px 0 4px;
+}
+
+.auth input[type="text"],
+.auth input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+}
+
+.auth .remember { display: flex; align-items: center; gap: 8px; }
+
+.auth button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    font: inherit;
+    color: #ffffff;
+    background: #8c2f39;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.auth button:hover { background: #a8434e; }
+
+.ok { color: #1b7a3a; text-align: center; }
+.error { color: #b00020; text-align: center; }
+
+.auth .back { margin: 16px 0 0; text-align: center; }
+.auth .back a { color: #3b5b72; }
