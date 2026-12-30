@@ -1,2 +1,4 @@
 .DS_Store
 /lab5-config.php
+
+/rk2/*.sqlite*

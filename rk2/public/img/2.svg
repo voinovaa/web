@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 320">
+ <defs><clipPath id="cover"><rect x="101" y="28" width="178" height="250" rx="7"/></clipPath></defs>
+ <g transform="rotate(-7 190 160)">
+ <rect x="107" y="40" width="182" height="252" rx="8" fill="#33221b" opacity=".14"/>
+ <rect x="101" y="36" width="178" height="250" rx="7" fill="#fffbed" stroke="#bcae92" stroke-width="2"/>
+ <g clip-path="url(#cover)">
+ <rect width="380" height="320" fill="#164a68"/>
+ <path d="M70 110 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 135 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 160 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 185 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 210 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 235 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 260 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/><path d="M70 285 q30 -40 65 0t65 0t65 0t65 0" stroke="#9cdedf" fill="none" stroke-width="8"/>
+ <path d="M101 25V280" stroke="#000" opacity=".16" stroke-width="26"/>
+ <path d="M116 25V280" stroke="#fff" opacity=".25" stroke-width="2"/>
+ <path d="M258 25V280" stroke="#191d20" opacity=".73" stroke-width="7"/>
+ </g></g></svg>
