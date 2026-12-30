@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №6</title>
+</head>
+<body>
+
+    <h3>1. Возведение в степень</h3>
+    <input type="number" id="x" placeholder="Введите число x">
+    <input type="number" id="n" placeholder="Введите степень n">
+    <button onclick="showPow()">Вычислить</button>
+    <p id="resultPow"></p>
+
+    <h3>2. Нахождение НОД</h3>
+    <input type="number" id="a" placeholder="Введите число a">
+    <input type="number" id="b" placeholder="Введите число b">
+    <button onclick="showGcd()">Вычислить</button>
+    <p id="resultGcd"></p>
+
+    <h3>3. Наименьшая цифра</h3>
+    <input type="number" id="number" placeholder="Введите число">
+    <button onclick="showMinDigit()">Вычислить</button>
+    <p id="resultMinDigit"></p>
+
+    <h3>4. Склонение слова "запись"</h3>
+    <input type="number" id="count" placeholder="Введите количество">
+    <button onclick="showPluralize()">Вычислить</button>
+    <p id="resultPluralize"></p>
+
+    <h3>5. Числа Фибоначчи</h3>
+    <input type="number" id="f" placeholder="Введите номер числа">
+    <button onclick="showFibb()">Вычислить</button>
+    <p id="resultFibb"></p>
+
+    <script>
+
+        function pow(x, n) {
+            let result = 1;
+
+            for (let i = 0; i < n; i++) {
+                result = result * x;
+            }
+
+            return result;
+        }
+
+        function showPow() {
+            let x = Number(document.getElementById("x").value);
+            let n = Number(document.getElementById("n").value);
+
+            if (x === 0 && n === 0 || n < 1 || !Number.isInteger(n)) {
+                document.getElementById("resultPow").innerHTML = "Введите натуральную степень и корректное число";
+                return;
+            }
+
+            document.getElementById("resultPow").innerHTML = "Результат: " + pow(x, n);
+        }
+
+
+        function gcd(a, b) {
+            while (b !== 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+
+            return a;
+        }
+
+        function showGcd() {
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
+
+            if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || (a === 0 && b === 0)) {
+                document.getElementById("resultGcd").innerHTML = "Введите два неотрицательных целых числа, не равных одновременно нулю";
+                return;
+            }
+
+            document.getElementById("resultGcd").innerHTML = "НОД: " + gcd(a, b);
+        }
+
+
+        function minDigit(x) {
+            let digits = String(x).split("");
+            let min = Number(digits[0]);
+
+            for (let i = 1; i < digits.length; i++) {
+                if (Number(digits[i]) < min) {
+                    min = Number(digits[i]);
+                }
+            }
+
+            return min;
+        }
+
+        function showMinDigit() {
+            let x = Number(document.getElementById("number").value);
+
+            if (!Number.isSafeInteger(x) || x < 0) {
+                document.getElementById("resultMinDigit").innerHTML = "Введите целое неотрицательное число";
+                return;
+            }
+
+            document.getElementById("resultMinDigit").innerHTML = "Минимальная цифра: " + minDigit(x);
+        }
+
+
+        function pluralizeRecords(n) {
+            let word;
+            let phrase;
+
+            if (n % 10 === 1 && n % 100 !== 11) {
+                word = "запись";
+                phrase = "была найдена";
+            } else if (
+                n % 10 >= 2 && n % 10 <= 4 &&
+                (n % 100 < 12 || n % 100 > 14)
+            ) {
+                word = "записи";
+                phrase = "были найдены";
+            } else {
+                word = "записей";
+                phrase = "было найдено";
+            }
+
+            return "В результате выполнения запроса " + phrase + " " + n + " " + word;
+        }
+
+        function showPluralize() {
+            let n = Number(document.getElementById("count").value);
+
+            if (!Number.isInteger(n) || n < 0) {
+                document.getElementById("resultPluralize").innerHTML = "Введите неотрицательное целое число";
+                return;
+            }
+
+            document.getElementById("resultPluralize").innerHTML = pluralizeRecords(n);
+        }
+
+
+        function fibb(n) {
+            let a = 1;
+            let b = 2;
+
+            if (n === 0) {
+                return 0;
+            }
+
+            if (n === 1) {
+                return 1;
+            }
+
+            for (let i = 2; i < n; i++) {
+                let temp = a + b;
+                a = b;
+                b = temp;
+            }
+
+            return b;
+        }
+
+        function showFibb() {
+            let n = Number(document.getElementById("f").value);
+
+            if (!Number.isInteger(n) || n < 0 || n > 1000) {
+                document.getElementById("resultFibb").innerHTML = "Введите целое число от 0 до 1000";
+                return;
+            }
+
+            document.getElementById("resultFibb").innerHTML = "Число Фибоначчи: " + fibb(n);
+        }
+
+    </script>
+
+</body>
+</html>
